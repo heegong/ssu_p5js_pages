@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+<style>body{margin:0;overflow:hidden;}</style></head>
+<body>
+<script>
+let faceX, faceY, expressionState = 0, flashActive = false, flashRadius = 0, flashAlpha = 255;
+function setup() { createCanvas(600, 400); faceX = width / 2; faceY = height / 2; }
+function draw() {
+  if (keyIsDown(70)) background(40, 20, 50); else background(30, 25, 40);
+  noStroke(); fill(227, 193, 179); ellipse(faceX, faceY, 200, 260);
+  fill(50, 40, 60); arc(faceX, faceY, 200, 260, PI, TWO_PI);
+  arc(faceX - 20, faceY + 50, 180, 200, HALF_PI, PI); arc(faceX + 20, faceY + 50, 180, 200, 0, HALF_PI);
+  fill(255); ellipse(faceX - 45, faceY - 10, 40, 30); ellipse(faceX + 45, faceY - 10, 40, 30);
+  let pLX = map(mouseX, 0, width, faceX-50, faceX-40), pLY = map(mouseY, 0, height, faceY-15, faceY-5);
+  let pRX = map(mouseX, 0, width, faceX+40, faceX+50), pRY = map(mouseY, 0, height, faceY-15, faceY-5);
+  fill(100, 70, 50); ellipse(pLX, pLY, 15, 15);
+  fill(keyIsDown(70)?color(150,255,255):color(0,255,255)); ellipse(pRX, pRY, 18, 18);
+  stroke(180, 150, 140); strokeWeight(2); line(faceX, faceY + 10, faceX + 5, faceY + 40);
+  noStroke(); fill(180, 100, 100); if(expressionState===0) arc(faceX, faceY+70, 50, 20, 0, PI); else arc(faceX, faceY+68, 50, 30, 0, PI);
+  if(flashActive){ noFill(); strokeWeight(3); stroke(0,255,255,flashAlpha); ellipse(faceX+45, faceY-10, flashRadius, flashRadius); flashRadius+=10; flashAlpha-=15; if(flashAlpha<0) flashActive=false; }
+}
+function keyPressed(){ if(key===' ') expressionState = 1 - expressionState; }
+function mousePressed(){ flashActive=true; flashRadius=0; flashAlpha=255; }
+</script>
+</body>
+</html>

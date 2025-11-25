@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+<style>body{margin:0;overflow:hidden;}</style></head>
+<body>
+<script>
+function setup() {
+  createCanvas(600, 400); noLoop(); background(230);
+  noStroke();
+  for (let i = 0; i < 50; i++) {
+    fill(random(150, 200), random(150, 200), 255, 50);
+    ellipse(random(width), random(height), random(50, 150), random(50, 150));
+  }
+  stroke(50); strokeWeight(4); fill(239, 131, 84); rect(50, 80, 220, 150);
+  noStroke(); fill(255, 204, 0); rect(320, 180, 180, 180);
+  fill(52, 94, 137, 200); triangle(450, 50, 580, 150, 400, 180);
+  stroke(255, 82, 82); strokeWeight(3); line(20, 350, 580, 50);
+  noStroke(); fill(44, 62, 80); ellipse(120, 300, 60, 60);
+  fill(255); ellipse(380, 120, 40, 40);
+}
+</script>
+</body>
+</html>

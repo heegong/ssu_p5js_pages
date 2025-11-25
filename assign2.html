@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+<style>body{margin:0;overflow:hidden;}</style></head>
+<body>
+<script>
+function setup() {
+  createCanvas(600, 400); noLoop(); background(30, 25, 40);
+  let faceX = width / 2 - 40, faceY = height / 2;
+  for (let i = 0; i < 15; i++) {
+    noStroke(); fill(100, 255, 255, random(50, 150));
+    rect(random(width / 2, width), random(height), random(2, 5), random(10, 30));
+  }
+  noStroke(); fill(227, 193, 179); ellipse(faceX, faceY, 200, 260);
+  fill(50, 40, 60); arc(faceX, faceY, 200, 260, PI, TWO_PI);
+  arc(faceX - 20, faceY + 50, 180, 200, HALF_PI, PI);
+  arc(faceX + 20, faceY + 50, 180, 200, 0, HALF_PI);
+  fill(255); ellipse(faceX - 45, faceY - 10, 40, 30); ellipse(faceX + 45, faceY - 10, 40, 30);
+  fill(100, 70, 50); ellipse(faceX - 45, faceY - 10, 15, 15);
+  fill(0, 255, 255); ellipse(faceX + 45, faceY - 10, 18, 18);
+  noFill(); stroke(0, 255, 255, 150); strokeWeight(2); ellipse(faceX + 45, faceY - 10, 25, 25);
+  stroke(180, 150, 140); line(faceX, faceY + 10, faceX + 5, faceY + 40);
+  noStroke(); fill(180, 100, 100); arc(faceX, faceY + 70, 50, 20, 0, PI);
+  stroke(200, 200, 220, 180); strokeWeight(3); noFill();
+  rect(faceX - 70, faceY - 25, 50, 40); rect(faceX + 20, faceY - 25, 50, 40);
+  line(faceX - 20, faceY - 5, faceX + 20, faceY - 5);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나의 p5.js 포트폴리오</title>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { margin-bottom: 40px; }
+    
+    /* 레이아웃 컨테이너 */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .work-box {
+      background: #333;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    
+    h2 { margin: 10px 0; font-size: 1.2rem; color: #ddd; }
+    
+    iframe {
+      border: none;
+      width: 600px;
+      height: 400px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="work-box">
+      <h2>과제 #1: 추상화 (정적)</h2>
+      <iframe src="assign1.html"></iframe>
+    </div>
+    <div class="work-box">
+      <h2>과제 #4: 추상화 (애니메이션)</h2>
+      <iframe src="assign4.html"></iframe>
+    </div>
+  </div>
+
+  <hr style="border-color: #444; width: 80%; margin: 40px auto;">
+
+  <div class="container">
+    <div class="work-box">
+      <h2>과제 #2: 캐리커처 (정적)</h2>
+      <iframe src="assign2.html"></iframe>
+    </div>
+    <div class="work-box">
+      <h2>과제 #3: 캐리커처 (인터랙션)</h2>
+      <iframe src="assign3.html"></iframe>
+    </div>
+  </div>
+</body>
+</html>
